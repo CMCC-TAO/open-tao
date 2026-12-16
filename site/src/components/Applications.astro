@@ -1,17 +1,17 @@
 ---
 import { team } from '../data/common';
-import type { ApplicationSection } from '../data/types';
+import type { ApplicationsSection } from '../data/types';
 import SectionHeading from './SectionHeading.astro';
 import VideoPlayer from './VideoPlayer.astro';
 
 interface Props {
-  data: ApplicationSection;
+  data: ApplicationsSection;
   modelName: string;
 }
 
 const { data, modelName } = Astro.props;
 ---
-<section id="application" class="section bg-white/5">
+<section id="applications" class="section bg-white/5">
   <div class="container-wide">
     <SectionHeading label="Real-World Deployment" title={data.name} description={data.summary} />
     <div class="card reveal deployment-card mt-7 md:mt-9">

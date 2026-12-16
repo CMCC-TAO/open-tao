@@ -6,7 +6,7 @@ export const navigation: [string, string][] = [
   ['skills', 'Home Skills'],
   ['model', 'Model'],
   ['training', 'Training'],
-  ['application', 'Application'],
+  ['applications', 'Applications'],
   ['papers', 'Papers'],
   ['resources', 'Resources'],
 ];

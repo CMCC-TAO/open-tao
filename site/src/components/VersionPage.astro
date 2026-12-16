@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Application from './Application.astro';
+import Applications from './Applications.astro';
 import Footer from './Footer.astro';
 import Hero from './Hero.astro';
 import HomeSkills from './HomeSkills.astro';
@@ -30,9 +30,9 @@ const { version, isRoot = false } = Astro.props;
 
   <Training diagram={version.training} />
 
-  {version.application && (
-    <Application
-      data={version.application}
+  {version.applications && (
+    <Applications
+      data={version.applications}
       modelName={version.name}
     />
   )}

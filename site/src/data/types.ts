@@ -65,7 +65,7 @@ export type TrainingData = {
   embodiments: { name: string; layout: 'dual' | 'single' }[];
 };
 
-export type ApplicationSection = {
+export type ApplicationsSection = {
   name: string;
   summary: string;
   media: Media;
@@ -109,7 +109,7 @@ export type ModelVersion = {
   rooms: Room[];
   model: DiagramData;
   training: DiagramData & { data: TrainingData };
-  application?: ApplicationSection;
+  applications?: ApplicationsSection;
   papers: Paper[];
   resources: Resource[];
 };

@@ -1,5 +1,5 @@
 import type {
-  ApplicationSection,
+  ApplicationsSection,
   ArchitectureFeature,
   Media,
   ModelVersion,
@@ -327,7 +327,7 @@ export const trainingData: TrainingData = {
   ],
 };
 
-export const application: ApplicationSection = {
+export const applications: ApplicationsSection = {
   name: 'China Mobile StarChef',
   summary: 'China Mobile StarChef serves freshly prepared coffee to travelers at Hangzhou West Railway Station. The robot makes each drink to order and hands it directly to the customer.',
   media: { src: 'media/starchef.mp4', poster: '' },
@@ -380,7 +380,7 @@ export const tao05: ModelVersion = {
     features: training,
     data: trainingData,
   },
-  application,
+  applications,
   papers,
   resources,
 };

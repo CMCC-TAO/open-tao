@@ -1,0 +1,20 @@
+---
+import VersionPage from '../../components/VersionPage.astro';
+import { publishedVersions } from '../../data/versions';
+import type { ModelVersion } from '../../data/types';
+
+export function getStaticPaths() {
+  return publishedVersions.map((version) => ({
+    params: { version: version.id },
+    props: { version },
+  }));
+}
+
+interface Props {
+  version: ModelVersion;
+}
+
+const { version } = Astro.props;
+---
+
+<VersionPage version={version} />

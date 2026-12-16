@@ -1,0 +1,283 @@
+---
+import { assetUrl } from '../data/common';
+import type { Media, Room, Task } from '../data/types';
+import FloorPlan from './FloorPlan.astro';
+import SectionHeading from './SectionHeading.astro';
+import VideoPlayer from './VideoPlayer.astro';
+import SkillResults from './SkillResults.astro';
+
+interface Props {
+  rooms: Room[];
+  floorPlan?: string;
+}
+
+const { rooms, floorPlan = 'media/household-floor-plan.png' } = Astro.props;
+const first = rooms[0].tasks[0];
+const result = first.evaluation;
+const roomsWithRoles = rooms.filter((room) => room.tasks.length);
+const displayedSubtasks = (task: Task) => task.subtasks?.filter((subtask) => !subtask.evaluationOnly) ?? [];
+const roleHeading = (room: Room) => {
+  const count = new Set(room.tasks.map(({ role }) => role)).size;
+  return room.name + ' · ' + count + (count === 1 ? ' role' : ' roles');
+};
+const mediaUrls = (media: Media) => ({
+  ...media,
+  src: assetUrl(media.src),
+  poster: assetUrl(media.poster),
+  captions: media.captions && assetUrl(media.captions),
+});
+const taskView = (task: Task) => ({
+  id: task.id,
+  name: task.name,
+  description: task.description,
+  steps: task.steps,
+  successRate: task.successRate,
+  skills: task.skills,
+  subtaskCount: displayedSubtasks(task).length,
+  media: task.media && mediaUrls(task.media),
+  evaluation: task.evaluation && { ...task.evaluation, video: assetUrl(task.evaluation.video) },
+});
+---
+
+<section id="skills" class="section">
+  <div class="container-wide" data-skills>
+    <SectionHeading label="Real-Robot Demonstrations" title="Home Skills" />
+
+    <div class="skill-layout mt-7 md:mt-9">
+      <div class="reveal card skill-browser min-w-0 p-4 sm:p-5">
+        <FloorPlan rooms={rooms} floorPlan={floorPlan} />
+        <div class="room-roles" id="room-roles">
+          <h3 class="text-base font-bold text-white" data-role-heading aria-live="polite">{roleHeading(rooms[0])}</h3>
+          {roomsWithRoles.map((room) => (
+            <ul class="role-list" data-role-list={room.id} data-role-heading-text={roleHeading(room)} hidden={room.id !== rooms[0].id}>
+              {room.tasks.map((task) => (
+                <li>
+                  <button type="button" class="role-card" aria-pressed={String(task.id === first.id)}
+                    aria-controls="room-content skill-subtasks" data-task={JSON.stringify(taskView(task))}>
+                    <strong>{task.role}</strong>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+      <div id="room-content" class="reveal min-w-0 scroll-mt-20">
+        <div class="card skill-player overflow-hidden p-0" data-skill-player>
+          <div class="skill-player-heading" aria-live="polite">
+            <div>
+              <h3 class="text-xl font-bold text-white" data-task-name>{first.name}</h3>
+              <p class="mt-1 text-sm text-slate-400" data-task-description>{first.description}</p>
+            </div>
+            <div class="task-stats">
+              <p data-task-steps hidden={!first.steps}>{first.steps && first.steps + ' steps'}</p>
+              <p data-task-success hidden={!first.successRate}>Success rate <strong data-task-rate>{first.successRate}</strong></p>
+            </div>
+          </div>
+          <div data-task-video><VideoPlayer media={first.media} label={first.name} /></div>
+          <div class="task-caption">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <dl data-skills-summary hidden={!first.skills.length}>
+                <dt class="text-xs text-slate-400">Atomic skills</dt>
+                <dd class="skill-tags" data-atomic-skills>{first.skills.map((skill) => <span>{skill}</span>)}</dd>
+              </dl>
+              <a class="btn-ghost px-3 py-1 text-xs" href="#skill-subtasks" data-subtasks-link>
+                <span data-subtasks-label>Subtasks ({displayedSubtasks(first).length})</span> <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <dl class="metrics" data-metrics hidden={!result}>
+              <div><dt>Robot</dt><dd data-robot>{result?.robot}</dd></div>
+              <div><dt>Trials</dt><dd data-trials>{result && result.successes + ' successful / ' + result.trials}</dd></div>
+              <div class="criterion"><dt>Success criterion</dt><dd data-criterion>{result?.criterion}</dd></div>
+            </dl>
+            <a class="text-link" data-evaluation-video hidden={!result} href={result && assetUrl(result.video)}>Watch full real-robot evaluation ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="skill-subtasks" class="reveal card subtasks-panel scroll-mt-20" aria-labelledby="skill-subtasks-title" tabindex="-1">
+      <div class="subtasks-panel-heading">
+        <h3 class="technical-subheading" id="skill-subtasks-title" data-subtasks-title>{first.name} · Subtasks</h3>
+        <div class="subtask-nav" data-subtask-nav hidden>
+          <button class="subtask-arrow" type="button" data-subtask-prev aria-label="Previous subtasks"><span aria-hidden="true">←</span></button>
+          <button class="subtask-arrow" type="button" data-subtask-next aria-label="Next subtasks"><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      {roomsWithRoles.flatMap(({ tasks }) => tasks.map((task) => task.subtasks && (
+        <ul class="subtask-list" data-breakdown={task.id} hidden={task.id !== first.id}>
+          {displayedSubtasks(task).map((subtask) => (
+              <li class="subtask-card">
+                {subtask.media && <VideoPlayer media={subtask.media} label={subtask.name} inlinePlayback />}
+                <div class="subtask-card-copy">
+                  <h4>{subtask.name}</h4>
+                  {(subtask.steps || subtask.successRate) && <dl class="subtask-meta">
+                    {subtask.steps && <div><dt>Steps</dt><dd>{subtask.steps}</dd></div>}
+                    {subtask.successRate && <div>
+                      <dt>Success rate</dt>
+                      <dd>{subtask.successRate}</dd>
+                    </div>}
+                  </dl>}
+                </div>
+              </li>
+          ))}
+        </ul>
+      )))}
+    </section>
+    <SkillResults rooms={rooms} />
+  </div>
+</section>
+
+<script>
+  import type { Media, Task } from '../data/types';
+
+  const root = document.querySelector<HTMLElement>('[data-skills]')!;
+  const roomContent = root.querySelector<HTMLElement>('#room-content')!;
+  const playerCard = root.querySelector<HTMLElement>('[data-skill-player]')!;
+  const player = playerCard.querySelector('video')!;
+  const cover = playerCard.querySelector<HTMLButtonElement>('[data-play]')!;
+  const poster = cover.querySelector('img')!;
+  const credit = playerCard.querySelector<HTMLElement>('[data-credit]')!;
+  const metrics = root.querySelector<HTMLElement>('[data-metrics]')!;
+  const evidence = root.querySelector<HTMLAnchorElement>('[data-evaluation-video]')!;
+  const stepsLabel = root.querySelector<HTMLElement>('[data-task-steps]')!;
+  const successSummary = root.querySelector<HTMLElement>('[data-task-success]')!;
+  const taskVideo = root.querySelector<HTMLElement>('[data-task-video]')!;
+  const skillsSummary = root.querySelector<HTMLElement>('[data-skills-summary]')!;
+  const skillTags = root.querySelector<HTMLElement>('[data-atomic-skills]')!;
+  const subtasksPanel = root.querySelector<HTMLElement>('#skill-subtasks')!;
+  const subtasksLink = root.querySelector<HTMLAnchorElement>('[data-subtasks-link]')!;
+  const breakdowns = Array.from(subtasksPanel.querySelectorAll<HTMLElement>('[data-breakdown]'));
+  const subtaskNav = root.querySelector<HTMLElement>('[data-subtask-nav]')!;
+  const previousSubtask = root.querySelector<HTMLButtonElement>('[data-subtask-prev]')!;
+  const nextSubtask = root.querySelector<HTMLButtonElement>('[data-subtask-next]')!;
+  const videos = root.querySelectorAll('video');
+  const roleLists = Array.from(root.querySelectorAll<HTMLElement>('[data-role-list]'));
+  const roomButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-room]'));
+  const selections = new Map<HTMLElement, HTMLButtonElement>();
+  let activeList = roleLists[0];
+  let activeBreakdown = breakdowns.find((list) => !list.hidden);
+
+  function setText(selector: string, value: string) {
+    root.querySelector(selector)!.textContent = value;
+  }
+
+  function formatSteps(steps: number) {
+    return steps + (steps === 1 ? ' step' : ' steps');
+  }
+
+  function setVideo(video: HTMLVideoElement, name: string, media: Media) {
+    video.pause();
+    video.poster = media.poster;
+    video.src = media.src;
+    video.setAttribute('aria-label', name);
+    video.querySelector('track')?.remove();
+    if (media.captions) {
+      const track = document.createElement('track');
+      track.kind = 'captions';
+      track.src = media.captions;
+      track.srclang = 'en';
+      track.label = 'English';
+      video.append(track);
+    }
+    video.load();
+  }
+
+  function loadClip(name: string, media: Media) {
+    setVideo(player, name, media);
+    poster.src = media.poster;
+    cover.setAttribute('aria-label', 'Play ' + name);
+    cover.hidden = false;
+    credit.hidden = !media.placeholder;
+  }
+
+  function selectRole(button: HTMLButtonElement) {
+    activeList.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-pressed', 'true');
+    selections.set(activeList, button);
+    const task: Omit<Task, 'role'> & { subtaskCount: number } = JSON.parse(button.dataset.task!);
+    const { name, steps, successRate, skills, media, evaluation } = task;
+
+    taskVideo.hidden = !media;
+    if (media) loadClip(name, media);
+    else player.pause();
+    setText('[data-task-description]', task.description);
+    setText('[data-task-name]', name);
+    stepsLabel.hidden = !steps;
+    stepsLabel.textContent = steps ? formatSteps(steps) : '';
+    successSummary.hidden = !successRate;
+    setText('[data-task-rate]', successRate ?? '');
+    skillsSummary.hidden = !skills.length;
+    skillTags.replaceChildren(...skills.map((skill) => {
+      const tag = document.createElement('span');
+      tag.textContent = skill;
+      return tag;
+    }));
+    if (activeBreakdown) {
+      activeBreakdown.querySelectorAll('video').forEach((video) => video.pause());
+      activeBreakdown.hidden = true;
+    }
+    activeBreakdown = breakdowns.find((breakdown) => breakdown.dataset.breakdown === task.id);
+    if (activeBreakdown) activeBreakdown.hidden = false;
+    subtasksLink.hidden = subtasksPanel.hidden = !task.subtaskCount;
+    setText('[data-subtasks-label]', 'Subtasks (' + task.subtaskCount + ')');
+    setText('[data-subtasks-title]', name + ' · Subtasks');
+    updateSubtaskNav();
+
+    metrics.hidden = !evaluation;
+    evidence.hidden = !evaluation;
+    if (evaluation) {
+      setText('[data-robot]', evaluation.robot);
+      setText('[data-trials]', evaluation.successes + ' successful / ' + evaluation.trials);
+      setText('[data-criterion]', evaluation.criterion);
+      evidence.href = evaluation.video;
+    }
+  }
+
+  roomButtons.forEach((room) => room.addEventListener('click', () => {
+    const nextList = roleLists.find((list) => list.dataset.roleList === room.dataset.room);
+    if (!nextList || activeList === nextList) return;
+    roomButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.room === room.dataset.room)));
+    activeList.hidden = true;
+    activeList = nextList;
+    activeList.hidden = false;
+    setText('[data-role-heading]', activeList.dataset.roleHeadingText!);
+    selectRole(selections.get(activeList) ?? activeList.querySelector<HTMLButtonElement>('[data-task]')!);
+  }));
+
+  root.querySelectorAll<HTMLButtonElement>('[data-task]').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      if (button.getAttribute('aria-pressed') !== 'true') selectRole(button);
+      if (event.detail > 0 && roomContent.getBoundingClientRect().top > window.innerHeight - 96) {
+        roomContent.scrollIntoView({ block: 'start' });
+      }
+    });
+  });
+
+  root.addEventListener('play', (event) => {
+    videos.forEach((video) => { if (video !== event.target && !video.paused) video.pause(); });
+  }, true);
+
+  function updateSubtaskNav() {
+    const maxScroll = activeBreakdown ? activeBreakdown.scrollWidth - activeBreakdown.clientWidth : 0;
+    const offset = activeBreakdown?.scrollLeft ?? 0;
+    subtaskNav.hidden = maxScroll <= 1;
+    previousSubtask.disabled = offset <= 1;
+    nextSubtask.disabled = offset >= maxScroll - 1;
+  }
+
+  function scrollSubtasks(direction: number) {
+    if (!activeBreakdown) return;
+    const [firstCard, secondCard] = activeBreakdown.children;
+    if (secondCard) {
+      const stride = secondCard.getBoundingClientRect().left - firstCard.getBoundingClientRect().left;
+      activeBreakdown.scrollBy({ left: direction * stride });
+    }
+  }
+
+  previousSubtask.addEventListener('click', () => scrollSubtasks(-1));
+  nextSubtask.addEventListener('click', () => scrollSubtasks(1));
+  breakdowns.forEach((list) => list.addEventListener('scroll', updateSubtaskNav, { passive: true }));
+  new ResizeObserver(updateSubtaskNav).observe(subtasksPanel);
+  updateSubtaskNav();
+</script>

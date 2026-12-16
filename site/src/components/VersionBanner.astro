@@ -1,0 +1,23 @@
+---
+import { assetUrl } from '../data/common';
+import { latestVersion } from '../data/versions';
+import type { ModelVersion } from '../data/types';
+
+interface Props {
+  version: ModelVersion;
+  isRoot?: boolean;
+}
+
+const { version, isRoot = false } = Astro.props;
+const isArchived = !isRoot && (version.status === 'archived' || version.id !== latestVersion.id);
+const message = isArchived
+  ? `You are viewing ${version.label}. The latest release is ${latestVersion.label}.`
+  : `You are viewing the stable ${version.label} page.`;
+---
+
+{!isRoot && (
+  <aside class="border-b border-amber-500/30 bg-amber-500/10 px-4 py-2 text-center text-sm text-slate-300">
+    {message}
+    <a class="ml-2 font-semibold text-brand-light underline" href={assetUrl('/')}>View latest homepage →</a>
+  </aside>
+)}

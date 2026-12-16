@@ -1,0 +1,26 @@
+---
+import type { Paper } from '../data/types';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  papers: Paper[];
+}
+
+const { papers } = Astro.props;
+---
+<section id="papers" class="section">
+  <div class="container-wide">
+    <SectionHeading label="Research" title="Related Papers" />
+    <ul class="reveal mt-7 grid gap-4 sm:grid-cols-2 md:mt-9 lg:grid-cols-3">
+      {papers.map((paper) => (
+        <li class="card flex flex-col items-start gap-3 p-5">
+          <h3 class="text-lg font-bold text-white">{paper.name}</h3>
+          <p class="text-sm text-slate-400">{paper.title}</p>
+          <a class="btn-ghost mt-auto px-3 py-1 text-xs" href={paper.href} aria-label={'Read the ' + paper.name + ' paper on arXiv'}>
+            Paper <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+---
+import { assetUrl, team } from '../data/common';
+import type { Media } from '../data/types';
+interface Props { media: Media; label: string; priority?: boolean; inlinePlayback?: boolean }
+const { media, label, priority = false, inlinePlayback = false } = Astro.props;
+const poster = media.poster ? assetUrl(media.poster) : undefined;
+---
+<div class="media relative aspect-video w-full overflow-hidden rounded-2xl border border-ink-border bg-white/5" class:list={[priority && "shadow-lg shadow-brand/10"]} data-video-player>
+  <video aria-label={label} controls playsinline controlslist={inlinePlayback ? 'nofullscreen' : undefined} preload={poster ? 'none' : 'metadata'} poster={poster} src={assetUrl(media.src)}>
+    {media.captions && <track kind="captions" src={assetUrl(media.captions)} srclang="en" label="English" />}
+  </video>
+  {poster && <button class="video-cover" type="button" data-play hidden aria-label={`Play ${label}`}>
+    <img src={poster} alt="" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} width="800" height="450" />
+    <span class="play-icon" aria-hidden="true"></span>
+  </button>}
+  <a class="media-credit" data-credit href={team.rail} hidden={!media.placeholder}>Open-RAIL placeholder footage</a>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video-player]').forEach((player) => {
+    const video = player.querySelector('video')!;
+    const cover = player.querySelector<HTMLButtonElement>('[data-play]');
+    if (!cover) return;
+    cover.hidden = false;
+    cover.addEventListener('click', () => {
+      cover.hidden = true;
+      video.focus({ preventScroll: true });
+      video.play().catch(() => {
+        cover.hidden = false;
+        cover.focus({ preventScroll: true });
+      });
+    });
+  });
+</script>

@@ -1,0 +1,21 @@
+---
+import Diagram from './Diagram.astro';
+import SectionHeading from './SectionHeading.astro';
+import type { DiagramData } from '../data/types';
+
+interface Props {
+  label: string;
+  diagram: DiagramData;
+}
+
+const { label, diagram } = Astro.props;
+---
+<section id="model" class="section bg-white/5">
+  <div class="container-wide">
+    <SectionHeading label={label} title="Model Architecture"
+      description="The model connects visual and language inputs to coordinated robot actions." />
+    <Diagram id="model-architecture" file={diagram.file} title={label + ' Model Architecture'}
+      alt={diagram.alt}
+      width={diagram.width} height={diagram.height} features={diagram.features} />
+  </div>
+</section>

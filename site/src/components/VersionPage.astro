@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Application from './Application.astro';
+import Footer from './Footer.astro';
+import Hero from './Hero.astro';
+import HomeSkills from './HomeSkills.astro';
+import Model from './Model.astro';
+import Papers from './Papers.astro';
+import Training from './Training.astro';
+import VersionBanner from './VersionBanner.astro';
+import type { ModelVersion } from '../data/types';
+
+interface Props {
+  version: ModelVersion;
+  isRoot?: boolean;
+}
+
+const { version, isRoot = false } = Astro.props;
+---
+
+<BaseLayout version={version} isRoot={isRoot}>
+  <VersionBanner version={version} isRoot={isRoot} />
+  <Hero version={version} />
+  <HomeSkills rooms={version.rooms} floorPlan={version.floorPlan} />
+
+  <Model
+    label={version.label}
+    diagram={version.model}
+  />
+
+  <Training diagram={version.training} />
+
+  {version.application && (
+    <Application
+      data={version.application}
+      modelName={version.name}
+    />
+  )}
+
+  <Papers papers={version.papers} />
+  <Footer version={version} />
+</BaseLayout>

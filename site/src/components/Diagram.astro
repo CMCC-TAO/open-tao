@@ -1,0 +1,147 @@
+---
+import { assetUrl } from '../data/common';
+import type { ArchitectureFeature } from '../data/types';
+
+interface Props {
+  id: string;
+  file: string;
+  title: string;
+  alt: string;
+  width: number;
+  height: number;
+  features: ArchitectureFeature[];
+}
+
+const { id, file, title, alt, width, height, features } = Astro.props;
+const src = assetUrl(file);
+const highlights = features.flatMap((feature) => feature.regions ? [{ ...feature, regions: feature.regions }] : []);
+---
+
+<div class="mx-auto mt-10 max-w-5xl" data-diagram-group>
+  <figure class="reveal">
+    <figcaption class="diagram-caption">
+      <h3 class="technical-subheading">{title}</h3>
+      <div class="diagram-tools">
+        <button class="btn-ghost px-3 py-1 text-xs" type="button" data-diagram-reset hidden>Clear highlight</button>
+        <a class="btn-ghost px-3 py-1 text-xs" href={src} data-diagram-open aria-haspopup="dialog" aria-controls={id}>View full diagram</a>
+      </div>
+    </figcaption>
+    <div class="card diagram-preview">
+      <div class="diagram-canvas">
+        <a class="block cursor-zoom-in" href={src} data-diagram-open aria-label={'View full diagram: ' + title} aria-haspopup="dialog" aria-controls={id}>
+          <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" data-diagram-image />
+        </a>
+        <div class="diagram-hotspots" inert role="group" aria-label="Interactive diagram regions">
+          <svg class="diagram-focus" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            {highlights.map(({ id, regions }) => (
+              <path class="diagram-shade" data-diagram-shade={id} d={"M0 0H100V100H0Z " + regions.map(([x, y, w, h]) => `M${x} ${y}h${w}v${h}h${-w}Z`).join(" ")} fill-rule="evenodd" hidden />
+            ))}
+          </svg>
+          {highlights.flatMap(({ id, tone, title, regions }) => regions.map(([left, top, boxWidth, boxHeight]) => (
+            <button type="button" class="diagram-hotspot" data-hotspot={id} data-tone={tone}
+              style={'left:' + left + '%;top:' + top + '%;width:' + boxWidth + '%;height:' + boxHeight + '%'}
+              aria-label={title} aria-pressed="false" title={title} />
+          )))}
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <div class="reveal feature-grid" role="group" aria-label="Architecture features">
+    {features.map((feature) => feature.link ? (
+      <article class="feature" data-tone={feature.tone}>
+        <h3 class="feature-title">{feature.title}</h3>
+        <p class="feature-copy">{feature.detail}</p>
+        <a class="text-link feature-link" href={feature.link.href}>{feature.link.label} <span aria-hidden="true">→</span></a>
+      </article>
+    ) : (
+      <button type="button" class="feature" data-feature={feature.id} data-tone={feature.tone} aria-pressed="false">
+        <strong class="feature-title">{feature.title}</strong>
+        <span class="feature-copy">{feature.detail}</span>
+      </button>
+    ))}
+  </div>
+
+  <dialog id={id} class="diagram-dialog" aria-label={title}>
+    <div class="diagram-toolbar">
+      <p class="font-semibold text-white">{title}</p>
+      <div class="diagram-tools">
+        <button class="btn-ghost px-3 py-1 text-xs" type="button" data-diagram-reset hidden>Clear highlight</button>
+        <button class="btn-ghost px-3 py-1 text-xs" type="button" data-diagram-zoom>Original size</button>
+        <form method="dialog"><button type="submit" class="btn-ghost px-3 py-1 text-xs" autofocus>Close</button></form>
+      </div>
+    </div>
+    <div class="diagram-scroll" tabindex="0" role="region" aria-label={'Full-size ' + title.toLowerCase()}>
+      <div class="diagram-canvas" style={'--diagram-width:' + width + 'px;--diagram-ratio:' + width / height} data-full-canvas>
+        <img data-full-diagram alt={alt} width={width} height={height} />
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-diagram-group]').forEach((group) => {
+    const dialog = group.querySelector<HTMLDialogElement>('dialog')!;
+    const source = group.querySelector<HTMLImageElement>('[data-diagram-image]')!;
+    const previewRegions = group.querySelector<HTMLElement>('.diagram-hotspots')!;
+    const canvas = dialog.querySelector<HTMLElement>('[data-full-canvas]')!;
+    const fullImage = canvas.querySelector<HTMLImageElement>('[data-full-diagram]')!;
+    const scroll = dialog.querySelector<HTMLElement>('.diagram-scroll')!;
+    const zoom = dialog.querySelector<HTMLButtonElement>('[data-diagram-zoom]')!;
+    let selected: string | undefined;
+    let previewSelection: string | undefined;
+
+    function highlight(region?: string) {
+      selected = region;
+      group.querySelectorAll<HTMLButtonElement>('[data-feature], [data-hotspot]').forEach((button) => {
+        button.setAttribute('aria-pressed', String((button.dataset.feature ?? button.dataset.hotspot) === selected));
+      });
+      group.querySelectorAll('[data-diagram-shade]').forEach((shade) => {
+        shade.toggleAttribute('hidden', shade.getAttribute('data-diagram-shade') !== selected);
+      });
+      group.querySelectorAll<HTMLButtonElement>('[data-diagram-reset]').forEach((button) => {
+        button.hidden = !selected;
+      });
+    }
+
+    group.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const control = event.target.closest<HTMLButtonElement>('[data-feature], [data-hotspot], [data-diagram-reset]');
+      if (!control) return;
+      const region = control.dataset.feature ?? control.dataset.hotspot;
+      highlight(region === selected ? undefined : region);
+    });
+
+    group.querySelectorAll<HTMLAnchorElement>('[data-diagram-open]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+        event.preventDefault();
+        if (!fullImage.hasAttribute('src')) {
+          fullImage.src = source.src;
+          const regions = previewRegions.cloneNode(true) as HTMLElement;
+          regions.inert = false;
+          canvas.append(regions);
+        }
+        previewSelection = selected;
+        highlight();
+        canvas.removeAttribute('data-original-size');
+        zoom.textContent = 'Original size';
+        dialog.showModal();
+        scroll.scrollTo(0, 0);
+      });
+    });
+
+    zoom.addEventListener('click', () => {
+      const original = canvas.toggleAttribute('data-original-size');
+      zoom.textContent = original ? 'Fit to screen' : 'Original size';
+      const region = original && canvas.querySelector<HTMLElement>('[data-hotspot][aria-pressed="true"]');
+      if (region) region.scrollIntoView({ block: 'center', inline: 'center' });
+      else scroll.scrollTo(0, 0);
+    });
+
+    dialog.addEventListener('close', () => highlight(previewSelection));
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>

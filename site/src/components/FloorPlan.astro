@@ -1,0 +1,31 @@
+---
+import { assetUrl } from '../data/common';
+import type { Room } from '../data/types';
+
+interface Props {
+  rooms: Room[];
+  floorPlan?: string;
+}
+
+const { rooms, floorPlan = 'media/household-floor-plan.png' } = Astro.props;
+const available = rooms.filter((room) => room.tasks.length);
+---
+
+<div>
+  <h3 class="text-base font-bold text-white">Floor plan</h3>
+  <div class="floor" role="group" aria-label="Rooms">
+    <img src={assetUrl(floorPlan)} alt="" width="1920" height="1080" loading="lazy" />
+    {rooms.map((room) => room.tasks.length ? (
+      <button type="button" class={`room room-${room.id}`} data-room={room.id} data-room-name={room.name}
+        aria-pressed={String(room.id === rooms[0].id)} aria-controls="room-roles room-content">
+        {room.name}
+      </button>
+    ) : <span class={`room room-${room.id} room-passive`}>{room.name}</span>)}
+  </div>
+  <div class="room-list" role="group" aria-label="Rooms">
+    {available.map((room) => (
+      <button type="button" data-room={room.id} data-room-name={room.name}
+        aria-pressed={String(room.id === rooms[0].id)} aria-controls="room-roles room-content">{room.name}</button>
+    ))}
+  </div>
+</div>

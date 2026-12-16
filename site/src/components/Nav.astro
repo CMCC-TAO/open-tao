@@ -1,0 +1,106 @@
+---
+import { assetUrl, navigation } from '../data/common';
+import { versions } from '../data/versions';
+import type { ModelVersion } from '../data/types';
+
+interface Props {
+  version: ModelVersion;
+  isRoot?: boolean;
+}
+
+const { version, isRoot = false } = Astro.props;
+const links = navigation.map(([target, label]) => ({ href: `#${target}`, label, target }));
+const versionLinks = versions.map((item) => ({
+  id: item.id,
+  label: item.label,
+  href: item.status === 'planned' ? undefined : assetUrl(item.path),
+  active: !isRoot && item.id === version.id,
+  planned: item.status === 'planned',
+}));
+---
+
+<header class="sticky top-0 z-50 border-b border-ink-border bg-white/80 backdrop-blur dark:bg-ink/80">
+  <nav class="container-wide flex h-16 items-center justify-between gap-4">
+    <a href={assetUrl('/')} class="flex items-center leading-tight">
+      <span class="text-2xl font-extrabold tracking-tight gradient-text">{version.name}</span>
+    </a>
+
+    <div class="hidden items-center gap-6 text-base font-semibold xl:flex">
+      {links.map((l) => <a class="nav-link" href={l.href} data-target={l.target}>{l.label}</a>)}
+    </div>
+
+    <div class="flex items-center gap-2">
+      <div class="hidden items-center gap-1 rounded-full border border-ink-border px-1 py-1 text-xs font-semibold sm:flex" aria-label="Model version">
+        <a
+          href={assetUrl('/')}
+          class:list={['rounded-full px-2 py-1 transition hover:text-brand', isRoot && 'bg-brand/15 text-brand-light']}
+          aria-current={isRoot ? 'page' : undefined}
+        >
+          Latest
+        </a>
+        {versionLinks.map((item) => item.href ? (
+          <a
+            href={item.href}
+            class:list={['rounded-full px-2 py-1 transition hover:text-brand', item.active && 'bg-brand/15 text-brand-light']}
+            aria-current={item.active ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ) : (
+          <span class="cursor-not-allowed rounded-full px-2 py-1 text-slate-500" title="Coming soon" aria-disabled="true">
+            {item.label}
+          </span>
+        ))}
+      </div>
+
+      <button id="theme-toggle" class="btn-ghost px-2" type="button" aria-label="Toggle light and dark mode">
+        <svg class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+        </svg>
+        <svg class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  btn?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch {}
+  });
+
+  // Scroll-spy: highlight the nav item for the section currently in view.
+  const navLinks = [...document.querySelectorAll('.nav-link[data-target]')] as HTMLAnchorElement[];
+  const sections = navLinks
+    .map((a) => document.getElementById(a.dataset.target as string))
+    .filter((el): el is HTMLElement => !!el);
+
+  function updateActiveNav() {
+    if (!sections.length) return;
+    const pos = window.scrollY + window.innerHeight * 0.35;
+    const headerH = 80;
+    let current = sections[0].id;
+    for (const s of sections) {
+      const top = s.getBoundingClientRect().top + window.scrollY;
+      if (top - headerH <= pos) current = s.id;
+    }
+    // Pin the last section when scrolled to the very bottom.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      current = sections[sections.length - 1].id;
+    }
+    for (const a of navLinks) {
+      const active = a.dataset.target === current;
+      a.classList.toggle('is-active', active);
+      if (active) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
+  }
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  window.addEventListener('resize', updateActiveNav);
+  updateActiveNav();
+</script>

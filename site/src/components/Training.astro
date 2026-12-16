@@ -1,0 +1,107 @@
+---
+import Diagram from './Diagram.astro';
+import SectionHeading from './SectionHeading.astro';
+import type { DiagramData, TrainingData } from '../data/types';
+
+interface Props {
+  diagram: DiagramData & { data: TrainingData };
+}
+
+const { diagram } = Astro.props;
+const { distribution, embodiments, distributionTitle } = diagram.data;
+const totals = distribution.reduce((sum, source) => ({
+  trajectories: sum.trajectories + source.trajectories,
+  normalizedHours: sum.normalizedHours + source.normalizedHours,
+}), { trajectories: 0, normalizedHours: 0 });
+const measures = [
+  { key: 'trajectories', label: 'Trajectories' },
+  { key: 'normalizedHours', label: 'Hours' },
+] as const;
+const scale = [
+  ['Trajectories', '700,000+'],
+  ['Hours (release estimate)', '10,000+'],
+  ['Robot embodiments', embodiments.length],
+] as const;
+const layouts = [
+  { key: 'dual', label: 'Dual-arm' },
+  { key: 'single', label: 'Single-arm' },
+].map((layout) => ({
+  ...layout,
+  count: embodiments.filter((robot) => robot.layout === layout.key).length,
+}));
+const percent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 0 });
+---
+<section id="training" class="section">
+  <div class="container-wide">
+    <SectionHeading label="Pretraining" title="Training and Data"
+      description="The framework connects data, model configuration, and training through shared interfaces." />
+    <Diagram id="training-framework" file={diagram.file} title="Training Framework"
+      alt={diagram.alt}
+      width={diagram.width} height={diagram.height} features={diagram.features} />
+
+    <section class="mx-auto mt-12 max-w-5xl" aria-labelledby="dataset-coverage">
+      <h3 class="reveal technical-subheading" id="dataset-coverage">Dataset</h3>
+      <dl class="reveal mt-4 grid gap-3 sm:grid-cols-3">
+        {scale.map(([label, value]) => (
+          <div class="card p-4">
+            <dt class="text-sm text-slate-400">{label}</dt>
+            <dd class="mt-1 text-xl font-semibold text-white">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="card reveal data-card mt-4">
+        <section class="data-source-coverage" aria-labelledby="data-sources">
+          <h4 id="data-sources">{distributionTitle}</h4>
+          <div class="coverage-mixes" aria-hidden="true">
+            {measures.map(({ key, label }) => (
+              <div>
+                <div class="coverage-measure">{label}</div>
+                <div class="coverage-bar">
+                  {distribution.map((source) => (
+                    <span data-series={source.key} style={{ '--share': (source[key] / totals[key] * 100) + '%' }}></span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <table class="coverage-shares">
+            <caption class="sr-only">Share of trajectories and hours by data source</caption>
+            <thead><tr><th scope="col">Source</th><th scope="col">Trajectories</th><th scope="col">Hours</th></tr></thead>
+            <tbody>
+              {distribution.map((source) => (
+                <tr>
+                  <th scope="row">
+                    <span class="coverage-source-label">
+                      <span class="coverage-dot" data-series={source.key} aria-hidden="true"></span>
+                      <span>{source.label}</span>
+                    </span>
+                  </th>
+                  {measures.map(({ key }) => <td>{percent.format(source[key] / totals[key])}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+        <section class="embodiment-coverage" aria-labelledby="robot-embodiments">
+          <h4 id="robot-embodiments">Robot embodiments</h4>
+          <div class="coverage-bar embodiment-bar" aria-hidden="true">
+            {layouts.map(({ key, count }) => (
+              <span data-series={key} style={{ '--share': (count / embodiments.length * 100) + '%' }}></span>
+            ))}
+          </div>
+          <dl class="embodiment-split">
+            {layouts.map(({ key, label, count }) => (
+              <div data-series={key}><dt>{label}</dt><dd>{count}</dd></div>
+            ))}
+          </dl>
+          <details class="embodiment-details">
+            <summary>View all {embodiments.length} robot embodiments</summary>
+            <ul class="embodiment-list">
+              {embodiments.map(({ name }) => <li>{name}</li>)}
+            </ul>
+          </details>
+        </section>
+      </div>
+    </section>
+  </div>
+</section>

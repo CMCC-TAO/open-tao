@@ -1,0 +1,32 @@
+---
+import type { Room } from '../data/types';
+
+interface Props {
+  rooms: Room[];
+}
+
+const { rooms } = Astro.props;
+const parseRate = (rate: string) => Number.parseFloat(rate);
+const mean = (values: string[]) =>
+  values.length ? values.reduce((sum, rate) => sum + parseRate(rate), 0) / values.length : undefined;
+const asPercent = (value: number | undefined) => value === undefined ? '—' : value.toFixed(2) + '%';
+const tasks = rooms.flatMap(({ tasks }) => tasks);
+const taskRates = tasks.flatMap(({ successRate }) => successRate ? [successRate] : []);
+const subtaskRates = tasks.flatMap(({ subtasks }) =>
+  subtasks?.flatMap(({ successRate }) => successRate ? [successRate] : []) ?? []);
+---
+
+<section id="skill-results" class="reveal skill-results scroll-mt-20" aria-labelledby="skill-results-title">
+  <h3 class="technical-subheading" id="skill-results-title">Success Rates</h3>
+  <p class="mt-1 text-sm text-slate-400">10+ household role skills · 50+ household tasks · 15+ atomic skills</p>
+  <dl class="result-summary">
+    <div class="card">
+      <dt>Mean Role-Level Task Success Rate</dt>
+      <dd class="result-average">{asPercent(mean(taskRates))}</dd>
+    </div>
+    <div class="card">
+      <dt>Mean Subtask Success Rate</dt>
+      <dd class="result-average">{asPercent(mean(subtaskRates))}</dd>
+    </div>
+  </dl>
+</section>

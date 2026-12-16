@@ -64,7 +64,7 @@ China Mobile Embodied Intelligence Industry Innovation Center · [TAO Team](http
 
 For collaboration, contact [zhaoyongsheng@cmhi.chinamobile.com](mailto:zhaoyongsheng@cmhi.chinamobile.com).
 
-The project page draws on the design of Open-RAIL. [Upstream license](LICENSE-Open-RAIL)
+The project page is licensed under Apache License 2.0 and draws on the design of Open-RAIL. [License](LICENSE-Open-TAO)
 
 ## 🔬 More from the TAO Team
 

@@ -12,4 +12,4 @@ The project homepage is a static Astro site published with GitHub Pages. Pushes 
 
 TAO model code will be added alongside `site/` at the repository root. The homepage supports versioned model pages: the root URL always shows the latest release, while each release also has a permanent version page.
 
-See [`site/LICENSE-Open-RAIL`](site/LICENSE-Open-RAIL) for the upstream license of the project page design.
+The project page design draws on Open-RAIL and is licensed under Apache License 2.0. See [`site/LICENSE-Open-TAO`](site/LICENSE-Open-TAO).

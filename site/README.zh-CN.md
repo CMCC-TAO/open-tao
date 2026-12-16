@@ -64,6 +64,7 @@ TAO-0.5 Dual 覆盖 **10+ 项家庭角色技能**、**50+ 项家庭任务**和 *
 
 合作请联系 [zhaoyongsheng@cmhi.chinamobile.com](mailto:zhaoyongsheng@cmhi.chinamobile.com)。
 
+项目主页采用 Apache License 2.0 许可证，设计参考 Open-RAIL。[许可证](LICENSE-Open-TAO)
 
 ## 🔬 团队其他成果
 

@@ -12,4 +12,4 @@
 
 TAO 模型代码将添加到仓库根目录，与 `site/` 并列。主页支持多版本模型页面：根路径始终展示最新版本，同时每个版本都有独立的永久页面。
 
-项目主页设计所参考的上游许可见 [`site/LICENSE-Open-RAIL`](site/LICENSE-Open-RAIL)。
+项目主页设计参考 Open-RAIL，并采用 Apache License 2.0 许可证，见 [`site/LICENSE-Open-TAO`](site/LICENSE-Open-TAO)。

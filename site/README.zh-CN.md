@@ -14,7 +14,7 @@
 
 </div>
 
-TAO-0.5 Dual 是面向家庭任务的视觉–语言–动作（VLA）基础模型。发布视频展示了机器人使用该模型煮粥、做咖啡、整理书桌和折叠 T 恤的过程。
+TAO-0.5 Dual 是面向家庭角色技能的具身基座模型。模型的“五双”架构涵盖五项核心创新：包括双视觉编码器、力觉与触觉双模态融合、双臂动作专家、双动作空间和双标签轨迹评分，支持机器人完成餐食制备、饮品制作、衣物折叠和桌面整理等多种家庭任务。
 
 <video controls playsinline preload="metadata" width="100%" src="public/media/main-video-zh.mp4"></video>
 

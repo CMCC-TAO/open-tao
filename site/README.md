@@ -14,7 +14,7 @@
 
 </div>
 
-TAO-0.5 Dual is a Vision-Language-Action (VLA) foundation model designed to learn role-based household skills. It features five core architectural innovations: dual visual encoders, dual-modality force and tactile fusion, dual-arm action experts, dual action spaces, and dual-label trajectory scoring. Together, these innovations enable robots to perform diverse household tasks, from meal and beverage preparation to clothes folding and household organization.
+TAO-0.5 Dual is an embodied foundation model for role-based household skills. It features five core architectural innovations: dual visual encoders, dual-modality force and tactile fusion, dual-arm action experts, dual action spaces, and dual-label trajectory scoring. Together, these innovations enable robots to perform diverse household tasks, from meal and beverage preparation to clothes folding and household organization.
 
 <video controls playsinline preload="metadata" width="100%" src="public/media/main-video-en.mp4"></video>
 

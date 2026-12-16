@@ -17,12 +17,21 @@ const titleWords = version.expansion.split(' ').filter(Boolean);
   <div class="pointer-events-none absolute inset-0 opacity-[0.06]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:40px 40px;"></div>
 
   <div class="reveal container-wide relative pt-8 text-center sm:pt-11 pb-12 sm:pb-16">
-    <h1 class="mx-auto max-w-4xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
-      <span class="gradient-text whitespace-nowrap">{version.name}</span>{titleWords.length ? ' · ' : ''}
-      {titleWords.map((word, index) => (
-        <><span class="gradient-text">{word[0]}</span>{word.slice(1)}{index < titleWords.length - 1 ? ' ' : ''}</>
-      ))}
-      <span class="mt-2 block text-lg font-semibold tracking-normal text-brand-light sm:text-2xl">{version.tagline}</span>
+    <h1 class="mx-auto max-w-4xl leading-tight tracking-tight text-white">
+      <span class="flex flex-col items-center justify-center gap-y-1 md:flex-row md:flex-wrap md:items-baseline md:gap-x-3">
+        {titleWords.length > 0 && (
+          <span class="text-xl font-semibold md:text-2xl lg:text-[2rem]">
+            {titleWords.map((word, index) => (
+              <>{index > 0 && ' '}<span class="text-[1.125em] font-bold leading-none text-brand-light">{word[0]}</span>{word.slice(1)}</>
+            ))}
+          </span>
+        )}{' '}
+        <span class="inline-flex items-baseline gap-x-2 whitespace-nowrap text-2xl font-bold md:gap-x-3 md:text-3xl lg:text-[2.5rem]">
+          {titleWords.length > 0 && <span class="text-[0.75em] font-normal text-slate-400">—</span>}{' '}
+          <span class="gradient-text">{version.name}</span>
+        </span>
+      </span>
+      <span class="mt-2 block text-base font-semibold tracking-normal text-brand-light sm:text-xl">{version.tagline}</span>
     </h1>
     {version.introParts.length > 0 && (
       <p class="mx-auto mt-4 max-w-[54rem] text-base text-slate-300">{version.introParts.map((part, i) => i % 2 ? <strong class="font-bold text-brand-light">{part}</strong> : part)}</p>

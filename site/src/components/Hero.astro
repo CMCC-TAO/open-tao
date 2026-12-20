@@ -37,7 +37,7 @@ const titleWords = version.expansion.split(' ').filter(Boolean);
       <p class="mx-auto mt-4 max-w-[54rem] text-base text-slate-300">{version.introParts.map((part, i) => i % 2 ? <strong class="font-bold text-brand-light">{part}</strong> : part)}</p>
     )}
     {version.hero.src && (
-      <div class="mx-auto mt-8 max-w-5xl">
+      <div class="mt-8">
         <VideoPlayer media={version.hero} label="release film" priority />
       </div>
     )}

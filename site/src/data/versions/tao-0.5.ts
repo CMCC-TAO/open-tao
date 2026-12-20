@@ -18,15 +18,15 @@ const skillClip = (room: SkillFolder, name: string): Media => {
   return { src: `${path}.mp4`, poster: `${path}.jpg` };
 };
 
-export const introParts = '**TAO-0.5 Dual** is an embodied foundation model for role-based household skills. It features five core architectural innovations: dual visual encoders, dual-modality force and tactile fusion, dual-arm action experts, dual action spaces, and dual-label trajectory scoring. Together, these innovations enable robots to perform diverse household tasks, from meal and beverage preparation to clothes folding and household organization.'.split('**');
+export const introParts = '**TAO-0.5** is an embodied foundation model for role-based household skills. It features five core architectural innovations: dual-stream geometric fusion, dual-modality force and tactile enhancement, dual-arm action modeling, embodiment-aware dual action representation, and a dual-label generative adversarial network (GAN). Together, these innovations enable robots to perform diverse household tasks, from meal and beverage preparation to clothes folding and household organization.'.split('**');
 
 export const site = {
-  name: 'TAO-0.5 Dual',
+  name: 'TAO-0.5',
   tagline: 'Embodied Intelligence for a Better Life',
   expansion: 'Towards Autonomous Operation',
-  title: 'An Embodied VLA Foundation Model',
+  title: 'An embodied foundation model for role-based household skills',
   description: introParts.join(''),
-  hero: { src: 'media/main-video-en.mp4', poster: '' },
+  hero: { src: 'media/main-video-en.mp4', poster: 'media/main-video-en.jpg' },
 };
 
 export const rooms: [Room & { tasks: [Task & { media: Media }, ...Task[]] }, ...Room[]] = [
@@ -214,40 +214,28 @@ export const rooms: [Room & { tasks: [Task & { media: Media }, ...Task[]] }, ...
   },
 ];
 
-export type ArchitectureFeature = {
-  id: string;
-  title: string;
-  tone: "blue" | "teal" | "violet" | "amber" | "rose";
-  detail: string;
-  regions?: [left: number, top: number, width: number, height: number][];
-  link?: { href: string; label: string };
-};
+export type { ArchitectureFeature } from '../types';
 
 export const model: ArchitectureFeature[] = [
   {
-    id: 'vision', title: 'Dual Visual Encoders', tone: 'teal',
+    id: 'vision', figureNumber: 1, title: 'Dual-Stream Geometric Fusion', tone: 'teal',
     detail: 'SigLIP extracts semantic features, while DINOv2 provides geometry-aware visual features. Aligned geometric features enter the backbone through a residual connection and reach the action experts through a bypass.',
-    regions: [[10.75, 10, 12.72, 26]],
   },
   {
-    id: 'contact', title: 'Dual-Modality Force and Tactile Fusion', tone: 'rose',
-    detail: 'Force and tactile signals are encoded separately and fused with vision, language, and robot state. The fast–slow action expert leverages contact feedback to adapt actions during contact-rich manipulation.',
-    regions: [[2.55, 62, 21.25, 20.16]],
+    id: 'contact', figureNumber: 2, title: 'Dual-Modality Force and Tactile Enhancement', tone: 'rose',
+    detail: 'Force and tactile signals are encoded separately and fused with vision, language, and robot state. A force expert compensates for contact forces, while a tactile expert refines upcoming actions using fingertip feedback.',
   },
   {
-    id: 'arms', title: 'Dual-Arm Action Experts', tone: 'blue',
+    id: 'arms', figureNumber: 3, title: 'Dual-Arm Action Modeling', tone: 'blue',
     detail: 'Intent routing activates the left-arm, right-arm, or both DiT experts on a shared vision–language backbone. Dedicated action experts enable arm-specific action generation, cross-arm skill reuse, and coordinated bimanual manipulation.',
-    regions: [[35.6, 12.63, 30.8, 70.53]],
   },
   {
-    id: 'space', title: 'Dual Action Spaces', tone: 'violet',
+    id: 'space', figureNumber: 4, title: 'Embodiment-Aware Dual Action Representation', tone: 'violet',
     detail: 'A learnable embodiment prompt enables action generation in either joint space or end-effector pose space, supporting unified training and cross-embodiment skill transfer.',
-    regions: [[68.42, 10, 11.94, 55.5], [45.3, 3.55, 11.45, 5.4]],
   },
   {
-    id: 'trajectory', title: 'Dual-Label Trajectory Scoring', tone: 'amber',
-    detail: 'A trajectory discriminator learns from successful trajectories as positive examples and failed trajectories as negative examples. At inference time, it scores the trajectories proposed by the policy and selects the highest-scoring one for execution.',
-    regions: [[80.87, 10, 16.72, 74.15], [68.42, 66.95, 12.45, 17.2]],
+    id: 'trajectory', figureNumber: 5, title: 'Dual-Label GAN', tone: 'amber',
+    detail: 'The outcome critic learns from successful and failed trajectories. Its scores guide the action generator during training and rank candidate trajectories at inference.',
   },
 ];
 
@@ -272,23 +260,18 @@ export const papers: Paper[] = [
 export const training: ArchitectureFeature[] = [
   {
     id: 'interfaces', tone: 'blue', title: 'Unified Interface', detail: 'Standardized data formats, model registration, and training entry points simplify integration across models and datasets.',
-    regions: [[86.4, 3.8, 10.25, 92.8]],
   },
   {
     id: 'configuration', tone: 'violet', title: 'Configuration-Driven Model Composition', detail: 'A shared configuration format decouples the vision–language backbone from the action head, making it easy to swap components and test new configurations.',
-    regions: [[3.45, 3.8, 10.2, 92.8]],
   },
   {
     id: 'embodied-models', tone: 'teal', title: 'Multi-Model Support', detail: 'The framework supports multiple embodied models, including GR00T, π₀, π₀.₅, and Xiaomi-Robotics.',
-    regions: [[18.45, 30.95, 63.35, 36.2]],
   },
   {
     id: 'modalities', tone: 'amber', title: 'Multimodal Data Pipeline', detail: 'The pipeline handles RGB images, depth, language instructions, and force and tactile signals. Its extensible interface accommodates additional modalities.',
-    regions: [[18.45, 3, 63.35, 23.2]],
   },
   {
     id: 'training-strategies', tone: 'violet', title: 'Flexible Training Strategies', detail: 'The framework supports full fine-tuning, LoRA, and mixed-precision training, as well as distributed training with DeepSpeed ZeRO or FSDP.',
-    regions: [[18.45, 71.42, 63.35, 25.15]],
   },
   {
     id: 'deployment', tone: 'rose', title: 'Open-RAIL Compatibility', detail: 'Models built with the framework can be deployed to real robots in one click via Open-RAIL.',
@@ -330,7 +313,7 @@ export const trainingData: TrainingData = {
 export const applications: ApplicationsSection = {
   name: 'China Mobile StarChef',
   summary: 'China Mobile StarChef serves freshly prepared coffee to travelers at Hangzhou West Railway Station. The robot makes each drink to order and hands it directly to the customer.',
-  media: { src: 'media/starchef.mp4', poster: '' },
+  media: { src: 'media/starchef.mp4', poster: 'media/starchef.jpg' },
   locations: ['Hangzhou West Railway Station'],
   workflow: [
     { title: 'Pick Up a Cup', detail: 'Once a customer places an order, the robot retrieves a cup.' },
@@ -366,17 +349,17 @@ export const tao05: ModelVersion = {
   floorPlan: 'media/household-floor-plan.png',
   rooms,
   model: {
-    file: 'media/model-architecture.jpg',
-    width: 4176,
-    height: 1527,
-    alt: 'Multimodal inputs feed dual visual encoders and dual-arm action experts, followed by action-space and trajectory selection.',
+    file: 'media/overall.png',
+    width: 2555,
+    height: 1378,
+    alt: 'TAO-0.5 overview showing five numbered architectural innovations alongside pretraining data, the training framework, household skills, and deployment.',
     features: model,
   },
   training: {
-    file: 'media/training-framework.jpg',
-    width: 4324,
-    height: 2118,
-    alt: 'Configuration and registration connect the data, model, and training pipelines through unified interfaces.',
+    file: 'media/pipeline.png',
+    width: 1676,
+    height: 1093,
+    alt: 'Six types of modules are registered in a shared library. A configuration selects and instantiates the components to assemble a training pipeline.',
     features: training,
     data: trainingData,
   },

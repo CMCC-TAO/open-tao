@@ -33,13 +33,13 @@ const percent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionD
 ---
 <section id="training" class="section">
   <div class="container-wide">
-    <SectionHeading label="Pretraining" title="Training and Data"
-      description="The framework connects data, model configuration, and training through shared interfaces." />
-    <Diagram id="training-framework" file={diagram.file} title="Training Framework"
+    <SectionHeading label="Training" title="Pipeline and Data"
+      description="A configuration file assembles the data, model, and training modules. Pretraining draws on open-source datasets and data collected in household settings." />
+    <Diagram id="training-framework" file={diagram.file} title="Configuration-Driven Training Pipeline" collapsibleFeatures
       alt={diagram.alt}
       width={diagram.width} height={diagram.height} features={diagram.features} />
 
-    <section class="mx-auto mt-12 max-w-5xl" aria-labelledby="dataset-coverage">
+    <section class="mt-12" aria-labelledby="dataset-coverage">
       <h3 class="reveal technical-subheading" id="dataset-coverage">Dataset</h3>
       <dl class="reveal mt-4 grid gap-3 sm:grid-cols-3">
         {scale.map(([label, value]) => (

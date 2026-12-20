@@ -3,7 +3,7 @@
 This repository hosts the TAO model project homepage and will also contain TAO model code and checkpoints.
 
 - **Project homepage:** <https://cmcc-tao.github.io/open-tao/>
-- **Current release:** TAO-0.5 Dual
+- **Current release:** TAO-0.5
 - **Site source:** [`site/`](site/)
 - **Site runtime:** Node.js ≥ 22.19.0 and npm ≥ 9.6.5 (see [`site/.nvmrc`](site/.nvmrc))
 - **Site documentation:** [`site/README.md`](site/README.md) · [`site/README.zh-CN.md`](site/README.zh-CN.md)

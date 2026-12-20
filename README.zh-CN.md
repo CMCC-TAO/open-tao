@@ -3,7 +3,7 @@
 本仓库用于托管 TAO 模型项目主页，后续也会包含 TAO 模型代码和权重。
 
 - **项目主页：** <https://cmcc-tao.github.io/open-tao/>
-- **当前版本：** TAO-0.5 Dual
+- **当前版本：** 灵韬 TAO-0.5
 - **主页源码：** [`site/`](site/)
 - **主页运行环境：** Node.js ≥ 22.19.0、npm ≥ 9.6.5（见 [`site/.nvmrc`](site/.nvmrc)）
 - **主页文档：** [`site/README.md`](site/README.md) · [`site/README.zh-CN.md`](site/README.zh-CN.md)

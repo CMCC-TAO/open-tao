@@ -12,7 +12,7 @@ const available = rooms.filter((room) => room.tasks.length);
 ---
 
 <div>
-  <h3 class="text-base font-bold text-white">Floor plan</h3>
+  <h3 class="text-base font-bold text-white">Floor Plan</h3>
   <div class="floor" role="group" aria-label="Rooms">
     <img src={assetUrl(floorPlan)} alt="" width="1920" height="1080" loading="lazy" />
     {rooms.map((room) => room.tasks.length ? (

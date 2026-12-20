@@ -13,8 +13,8 @@ const { data, modelName } = Astro.props;
 ---
 <section id="applications" class="section bg-white/5">
   <div class="container-wide">
-    <SectionHeading label="Real-World Deployment" title={data.name} description={data.summary} />
-    <div class="card reveal deployment-card mt-7 md:mt-9">
+    <SectionHeading label="Applications" title={data.name} description={data.summary} />
+    <div class="card reveal deployment-card">
       <div class="deployment-body">
         <VideoPlayer media={data.media} label={data.name + ' deployment video'} />
         <div class="deployment-locations">

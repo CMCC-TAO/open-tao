@@ -76,24 +76,87 @@ button.room:hover, button.room[aria-pressed="true"] { background: #173a63; borde
 .diagram-scroll { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; container-type: size; background: white; }
 .diagram-scroll .diagram-canvas { flex: none; margin: auto; width: min(100%, calc(100cqh * var(--diagram-ratio)), var(--diagram-width)); }
 .diagram-scroll .diagram-canvas[data-original-size] { width: var(--diagram-width); }
-.diagram-caption { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .65rem; color: rgb(var(--muted)); font-size: .82rem; }
-.diagram-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; }
-.diagram-tools [hidden] { display: none; }
-.diagram-preview { padding: clamp(.5rem, 1.4vw, .9rem); }
-.diagram-canvas { position: relative; }
-.diagram-canvas img { display: block; width: 100%; height: auto; max-width: none; }
-.diagram-preview img { border-radius: 6px; }
-.diagram-hotspots { position: absolute; inset: 0; pointer-events: none; }
-.diagram-focus { position: absolute; inset: 0; width: 100%; height: 100%; }
-.diagram-shade { fill: #172c4a; fill-opacity: .27; }
-.diagram-hotspot { position: absolute; pointer-events: auto; border: 2px solid transparent; border-radius: 5px; }
-.diagram-hotspots[inert] .diagram-hotspot { pointer-events: none; }
-.diagram-hotspot[aria-pressed="true"] {
-  border-color: var(--accent-day);
-  background: color-mix(in srgb, var(--accent-day) 12%, transparent);
-  box-shadow: 0 0 0 2px rgb(255 255 255 / .9), 0 0 13px color-mix(in srgb, var(--accent-day) 45%, transparent);
-  z-index: 1;
+.diagram-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  border-top: 1px solid rgb(var(--ink-border));
+  padding: .65rem 1rem;
+  color: rgb(var(--muted));
+  font-size: .82rem;
+  line-height: 1.45;
 }
+.diagram-caption a { color: rgb(var(--brand-light)); font-weight: 600; white-space: nowrap; }
+.diagram-caption a:hover { text-decoration: underline; }
+.diagram-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; }
+.framework-layout { display: grid; align-items: start; gap: 1.25rem; }
+.framework-features {
+  --feature-gutter: .95rem;
+  --icon-size: 1.9rem;
+  --icon-gap: .7rem;
+  border: 1px solid rgb(var(--ink-border));
+  border-radius: .85rem;
+  background: rgb(var(--ink));
+  overflow: hidden;
+}
+.framework-feature { --feature-accent: var(--accent-day, rgb(var(--brand-light))); }
+.dark .framework-feature { --feature-accent: var(--accent-night, rgb(var(--brand-light))); }
+.framework-feature + .framework-feature { border-top: 1px solid rgb(var(--ink-border)); }
+.framework-feature[open] {
+  background: color-mix(in srgb, var(--feature-accent) 6%, rgb(var(--ink)));
+  box-shadow: inset 3px 0 var(--feature-accent);
+}
+.framework-feature summary {
+  display: grid;
+  grid-template-columns: var(--icon-size) 1fr .75rem;
+  align-items: center;
+  gap: var(--icon-gap);
+  padding: .58rem var(--feature-gutter);
+  color: rgb(var(--fg));
+  font-weight: 600;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+.framework-feature summary::-webkit-details-marker { display: none; }
+.framework-feature summary:focus-visible { outline-offset: -3px; }
+.framework-feature:not([open]) summary:hover { background: rgb(var(--ink-card)); }
+.framework-feature-icon {
+  display: grid;
+  place-items: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: .5rem;
+  color: var(--feature-accent);
+  background: color-mix(in srgb, var(--feature-accent) 10%, rgb(var(--ink)));
+}
+.framework-feature[open] summary { color: var(--feature-accent); }
+.framework-feature[open] .framework-feature-icon { background: var(--feature-accent); color: rgb(var(--ink)); }
+.framework-feature summary::after {
+  content: '';
+  width: .72rem;
+  height: .72rem;
+  justify-self: end;
+  color: rgb(var(--muted));
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+}
+.framework-feature[open] summary::after { color: var(--feature-accent); background-size: 100% 1.5px, 0 0; }
+.framework-feature .feature-copy, .framework-feature .feature-link {
+  margin-inline: calc(var(--feature-gutter) + var(--icon-size) + var(--icon-gap)) var(--feature-gutter);
+}
+.framework-feature .feature-copy { padding-bottom: .9rem; color: rgb(var(--muted)); }
+.framework-feature .feature-link { display: inline-block; margin-block: -.25rem .9rem; }
+@media (min-width: 52rem) {
+  .framework-layout { grid-template-columns: minmax(0, 1.8fr) minmax(16rem, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
+}
+.diagram-preview { min-width: 0; overflow: hidden; padding: 0; }
+.diagram-image { padding: clamp(.5rem, 1.2vw, .875rem); background: white; }
+.diagram-image:focus-visible { outline-offset: -3px; }
+.diagram-canvas img { display: block; width: 100%; height: auto; max-width: none; }
+.diagram-preview img { display: block; width: 100%; height: auto; border-radius: 6px; background: white; }
 
 .skill-player .media { border-radius: 0; border: 0; }
 .task-caption { padding: 16px 19px 19px; }
@@ -111,8 +174,8 @@ button.room:hover, button.room[aria-pressed="true"] { background: #173a63; borde
 [data-tone="violet"] { --accent-day: #6942a1; --accent-night: #cbb0ff; }
 [data-tone="amber"] { --accent-day: #974710; --accent-night: #ffc07a; }
 [data-tone="rose"] { --accent-day: #963967; --accent-night: #fda8cf; }
-.feature[aria-pressed="true"], button.feature:hover { border-color: var(--feature-accent); background: var(--hover); }
 .feature-title { color: var(--feature-accent); font-size: .95rem; font-weight: 700; }
+.feature-number { display: inline-grid; place-items: center; min-width: 1.45em; height: 1.45em; margin-right: .35em; border-radius: 50%; background: #163c74; color: white; font-size: .83em; }
 .feature-copy { color: rgb(var(--fg)); font-size: .85rem; line-height: 1.55; }
 .feature-link { align-self: end; justify-self: start; margin-top: .15rem; font-size: .8rem; }
 .data-card {

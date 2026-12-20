@@ -49,7 +49,7 @@ export type ArchitectureFeature = {
   title: string;
   tone: "blue" | "teal" | "violet" | "amber" | "rose";
   detail: string;
-  regions?: [left: number, top: number, width: number, height: number][];
+  figureNumber?: number;
   link?: { href: string; label: string };
 };
 

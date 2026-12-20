@@ -1,6 +1,6 @@
 <div align="center">
 
-# TAO-0.5 Dual
+# TAO-0.5
 
 **Towards Autonomous Operation**<br>
 *Embodied Intelligence for a Better Life*
@@ -14,30 +14,32 @@
 
 </div>
 
-TAO-0.5 Dual is an embodied foundation model for role-based household skills. It features five core architectural innovations: dual visual encoders, dual-modality force and tactile fusion, dual-arm action experts, dual action spaces, and dual-label trajectory scoring. Together, these innovations enable robots to perform diverse household tasks, from meal and beverage preparation to clothes folding and household organization.
+TAO-0.5 is an embodied foundation model for role-based household skills. It features five core architectural innovations: dual-stream geometric fusion, dual-modality force and tactile enhancement, dual-arm action modeling, embodiment-aware dual action representation, and a dual-label generative adversarial network. Together, these innovations enable robots to perform diverse household tasks, from meal and beverage preparation to clothes folding and household organization.
 
-<video controls playsinline preload="metadata" width="100%" src="public/media/main-video-en.mp4"></video>
+<video controls playsinline preload="metadata" width="100%" poster="public/media/main-video-en.jpg" src="public/media/main-video-en.mp4"></video>
 
 
 ## 🏠 Home Skills
 
-TAO-0.5 Dual covers **10+ household role skills**, **50+ household tasks**, and **15+ atomic skills**. In real-robot evaluations, the mean success rate was **78.66%** for role-level tasks and **89.04%** for subtasks.
+TAO-0.5 covers **10+ household role skills**, **50+ household tasks**, and **15+ atomic skills**. In real-robot evaluations, the mean success rate was **78.66%** for role-level tasks and **89.04%** for subtasks.
 
 [![Floor plan showing 13 robot demonstrations across the kitchen, dining room, study, living room, bedroom, and entryway](docs/images/home-skills-en.png)](https://cmcc-tao.github.io/open-tao/#skills)
 
 ## ✨ Five Dual Architectural Innovations
 
-[![TAO-0.5 Dual model architecture showing the five innovations](public/media/model-architecture.jpg)](public/media/model-architecture.jpg)
+[![TAO-0.5 model architecture showing the five innovations](public/media/overall.png)](public/media/overall.png)
 
-1. **Dual Visual Encoders.** SigLIP extracts semantic features, while DINOv2 provides geometry-aware visual features. Aligned geometric features enter the backbone through a residual connection and reach the action experts through a bypass.
-2. **Dual-Modality Force and Tactile Fusion.** Force and tactile signals are encoded separately and fused with vision, language, and robot state. The fast–slow action expert leverages contact feedback to adapt actions during contact-rich manipulation.
-3. **Dual-Arm Action Experts.** Intent routing activates the left-arm, right-arm, or both DiT experts on a shared vision–language backbone. Dedicated action experts enable arm-specific action generation, cross-arm skill reuse, and coordinated bimanual manipulation.
-4. **Dual Action Spaces.** A learnable embodiment prompt enables action generation in either joint space or end-effector pose space, supporting unified training and cross-embodiment skill transfer.
-5. **Dual-Label Trajectory Scoring.** A trajectory discriminator learns from successful trajectories as positive examples and failed trajectories as negative examples. At inference time, it scores the trajectories proposed by the policy and selects the highest-scoring one for execution.
+1. **Dual-Stream Geometric Fusion.** SigLIP extracts semantic features, while DINOv2 provides geometry-aware visual features. Aligned geometric features enter the backbone through a residual connection and reach the action experts through a bypass.
+2. **Dual-Modality Force and Tactile Enhancement.** Force and tactile signals are encoded separately and fused with vision, language, and robot state. A force expert compensates for contact forces, while a tactile expert refines upcoming actions using fingertip feedback.
+3. **Dual-Arm Action Modeling.** Intent routing activates the left-arm, right-arm, or both DiT experts on a shared vision–language backbone. Dedicated action experts enable arm-specific action generation, cross-arm skill reuse, and coordinated bimanual manipulation.
+4. **Embodiment-Aware Dual Action Representation.** A learnable embodiment prompt enables action generation in either joint space or end-effector pose space, supporting unified training and cross-embodiment skill transfer.
+5. **Dual-Label GAN.** The outcome critic learns from successful and failed trajectories. Its scores guide the action generator during training and rank candidate trajectories at inference.
 
-## ⚙️ Training Pipelines
+## ⚙️ Configuration-Driven Modular Training Framework
 
-[![Data and training pipelines](public/media/training-framework.jpg)](public/media/training-framework.jpg)
+The framework registers data loaders, processors, collators, backbones, action heads, and trainers in a shared module library. A configuration file selects and instantiates these components to build the training pipeline automatically.
+
+[![Data and training pipelines](public/media/pipeline.png)](public/media/pipeline.png)
 
 <table width="100%">
   <tr>

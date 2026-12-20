@@ -8,7 +8,7 @@ interface Props {
 const { label, title, description } = Astro.props;
 ---
 
-<header class="reveal text-center">
+<header class="section-header reveal">
   <p class="eyebrow">{label}</p>
   <h2 class="section-heading">{title}</h2>
   {description && <p class="section-intro">{description}</p>}

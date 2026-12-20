@@ -41,9 +41,10 @@ const taskView = (task: Task) => ({
 
 <section id="skills" class="section">
   <div class="container-wide" data-skills>
-    <SectionHeading label="Real-Robot Demonstrations" title="Home Skills" />
+    <SectionHeading label="Demonstrations" title="Home Skills"
+      description="Choose a room and a role to watch the robot perform a household task." />
 
-    <div class="skill-layout mt-7 md:mt-9">
+    <div class="skill-layout">
       <div class="reveal card skill-browser min-w-0 p-4 sm:p-5">
         <FloorPlan rooms={rooms} floorPlan={floorPlan} />
         <div class="room-roles" id="room-roles">

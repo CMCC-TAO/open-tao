@@ -8,7 +8,6 @@ interface Props {
 }
 
 const { rooms, floorPlan = 'media/household-floor-plan.png' } = Astro.props;
-const available = rooms.filter((room) => room.tasks.length);
 ---
 
 <div>
@@ -21,11 +20,5 @@ const available = rooms.filter((room) => room.tasks.length);
         {room.name}
       </button>
     ) : <span class={`room room-${room.id} room-passive`}>{room.name}</span>)}
-  </div>
-  <div class="room-list" role="group" aria-label="Rooms">
-    {available.map((room) => (
-      <button type="button" data-room={room.id} data-room-name={room.name}
-        aria-pressed={String(room.id === rooms[0].id)} aria-controls="room-roles room-content">{room.name}</button>
-    ))}
   </div>
 </div>

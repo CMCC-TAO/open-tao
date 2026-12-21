@@ -21,21 +21,14 @@ const { version, isRoot = false } = Astro.props;
 <BaseLayout version={version} isRoot={isRoot}>
   <VersionBanner version={version} isRoot={isRoot} />
   <Hero version={version} />
-  <HomeSkills rooms={version.rooms} floorPlan={version.floorPlan} />
+  <HomeSkills rooms={version.rooms} floorPlan={version.floorPlan}
+    summary={version.homeSkillsSummary} coverage={version.homeSkillsCoverage} />
 
-  <Model
-    label={version.label}
-    diagram={version.model}
-  />
+  <Model diagram={version.model} />
 
   <Training diagram={version.training} />
 
-  {version.applications && (
-    <Applications
-      data={version.applications}
-      modelName={version.name}
-    />
-  )}
+  {version.applications && <Applications data={version.applications} />}
 
   <Papers papers={version.papers} />
   <Footer version={version} />

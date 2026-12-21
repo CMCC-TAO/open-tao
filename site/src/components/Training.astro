@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { diagram } = Astro.props;
-const { distribution, embodiments, distributionTitle } = diagram.data;
+const { distribution, embodiments, distributionTitle, releaseScale } = diagram.data;
 const totals = distribution.reduce((sum, source) => ({
   trajectories: sum.trajectories + source.trajectories,
   normalizedHours: sum.normalizedHours + source.normalizedHours,
@@ -18,8 +18,8 @@ const measures = [
   { key: 'normalizedHours', label: 'Hours' },
 ] as const;
 const scale = [
-  ['Trajectories', '700,000+'],
-  ['Hours (release estimate)', '10,000+'],
+  ['Trajectories', releaseScale?.trajectories],
+  ['Hours (release estimate)', releaseScale?.hours],
   ['Robot embodiments', embodiments.length],
 ] as const;
 const layouts = [
@@ -34,15 +34,15 @@ const percent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionD
 <section id="training" class="section">
   <div class="container-wide">
     <SectionHeading label="Training" title="Pipeline and Data"
-      description="A configuration file assembles the data, model, and training modules. Pretraining draws on open-source datasets and data collected in household settings." />
-    <Diagram id="training-framework" file={diagram.file} title="Configuration-Driven Training Pipeline" collapsibleFeatures
+      description={diagram.summary} />
+    <Diagram id="training-framework" file={diagram.file} title={diagram.caption} collapsibleFeatures
       alt={diagram.alt}
       width={diagram.width} height={diagram.height} features={diagram.features} />
 
     <section class="mt-12" aria-labelledby="dataset-coverage">
       <h3 class="reveal technical-subheading" id="dataset-coverage">Dataset</h3>
       <dl class="reveal mt-4 grid gap-3 sm:grid-cols-3">
-        {scale.map(([label, value]) => (
+        {scale.map(([label, value]) => value !== undefined && (
           <div class="card p-4">
             <dt class="text-sm text-slate-400">{label}</dt>
             <dd class="mt-1 text-xl font-semibold text-white">{value}</dd>

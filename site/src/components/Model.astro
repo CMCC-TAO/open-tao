@@ -4,17 +4,16 @@ import SectionHeading from './SectionHeading.astro';
 import type { DiagramData } from '../data/types';
 
 interface Props {
-  label: string;
   diagram: DiagramData;
 }
 
-const { label, diagram } = Astro.props;
+const { diagram } = Astro.props;
 ---
 <section id="model" class="section bg-white/5">
   <div class="container-wide">
     <SectionHeading label="Model" title="System Overview"
-      description={`${label} combines language instructions with vision, force, and touch to plan motions for dual arms. A critic scores the candidate trajectories, and Open-RAIL sends the selected actions to the robot.`} />
-    <Diagram id="model-architecture" file={diagram.file} title={label + ' System Architecture'}
+      description={diagram.summary} />
+    <Diagram id="model-architecture" file={diagram.file} title={diagram.caption}
       alt={diagram.alt}
       width={diagram.width} height={diagram.height} features={diagram.features} />
   </div>

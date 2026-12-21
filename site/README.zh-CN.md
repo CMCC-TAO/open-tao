@@ -8,7 +8,7 @@
 
 **[模型主页](https://cmcc-tao.github.io/open-tao/)**
 
-[TAO-0.5 稳定页](https://cmcc-tao.github.io/open-tao/models/tao-0.5/) · TAO-1.0（即将发布）
+[TAO-0.5](https://cmcc-tao.github.io/open-tao/models/tao-0.5/) · TAO-1.0（即将发布）
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -39,12 +39,17 @@ TAO-0.5 覆盖 **10+ 项家庭角色技能**、**50+ 项家庭任务**和 **15+ 
 
 框架将数据加载器、数据处理器、数据整理器、骨干网络、动作头和训练器注册到共享模块库。配置文件选择并实例化所需组件，自动组装训练流水线。
 
-[![数据、模型与训练流程](public/media/pipeline.png)](public/media/pipeline.png)
-
-<table width="100%" align="center">
+<table align="center">
   <tr>
-    <td width="43%" align="center">统一接口</td>
-    <td width="57%" align="center">配置驱动的模型组合</td>
+    <td colspan="2" align="center">
+      <a href="public/media/pipeline.png">
+        <img src="public/media/pipeline.png" width="720" alt="数据、模型与训练流程">
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">统一接口</td>
+    <td width="50%" align="center">配置驱动的模型组合</td>
   </tr>
   <tr>
     <td align="center">多模型支持</td>

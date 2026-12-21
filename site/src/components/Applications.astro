@@ -1,15 +1,13 @@
 ---
-import { team } from '../data/common';
 import type { ApplicationsSection } from '../data/types';
 import SectionHeading from './SectionHeading.astro';
 import VideoPlayer from './VideoPlayer.astro';
 
 interface Props {
   data: ApplicationsSection;
-  modelName: string;
 }
 
-const { data, modelName } = Astro.props;
+const { data } = Astro.props;
 ---
 <section id="applications" class="section bg-white/5">
   <div class="container-wide">
@@ -22,7 +20,13 @@ const { data, modelName } = Astro.props;
           <ul>
             {data.locations.map((name) => <li>{name}</li>)}
           </ul>
-          <p class="deployment-stack">The service uses the <strong>{modelName} VLA model</strong> and <a href={team.rail}>Open-RAIL</a> to prepare and serve drinks at the station.</p>
+          {data.deploymentNote && (
+            <p class="deployment-stack">{data.deploymentNote.map((part) => {
+              if (typeof part === 'string') return part;
+              if ('strong' in part) return <strong>{part.strong}</strong>;
+              return <a href={part.href}>{part.label}</a>;
+            })}</p>
+          )}
         </div>
       </div>
       <div class="deployment-workflow">

@@ -280,6 +280,7 @@ export const training: ArchitectureFeature[] = [
 ];
 
 export const trainingData: TrainingData = {
+  releaseScale: { trajectories: '700,000+', hours: '10,000+' },
   distributionTitle: 'Data source distribution',
   // Hour shares are scaled to a 10,000-hour baseline for the release estimate.
   distribution: [
@@ -312,9 +313,16 @@ export const trainingData: TrainingData = {
 
 export const applications: ApplicationsSection = {
   name: 'China Mobile StarChef',
-  summary: 'China Mobile StarChef serves freshly prepared coffee to travelers at Hangzhou West Railway Station. The robot makes each drink to order and hands it directly to the customer.',
+  summary: 'Powered by TAO-0.5 and Open-RAIL, China Mobile’s StarChef robot is in daily commercial operation at Hangzhou West Railway Station, serving over 100 cups of coffee per day on average.',
   media: { src: 'media/starchef.mp4', poster: 'media/starchef.jpg' },
   locations: ['Hangzhou West Railway Station'],
+  deploymentNote: [
+    'The service uses the ',
+    { strong: site.name + ' VLA model' },
+    ' and ',
+    { label: 'Open-RAIL', href: team.rail },
+    ' to prepare and serve drinks at the station.',
+  ],
   workflow: [
     { title: 'Pick Up a Cup', detail: 'Once a customer places an order, the robot retrieves a cup.' },
     { title: 'Add Ice for Iced Drinks', detail: 'For an iced drink, the robot adds ice to the cup.' },
@@ -347,8 +355,12 @@ export const tao05: ModelVersion = {
   introParts,
   hero: site.hero,
   floorPlan: 'media/household-floor-plan.png',
+  homeSkillsSummary: 'From individual manipulation skills to multi-role household services, TAO-0.5 empowers robots to take on 14 household roles and perform over 50 tasks across six areas of the home: the living room, kitchen, bedroom, study, entryway, and dining room.',
+  homeSkillsCoverage: '10+ household role skills · 50+ household tasks · 15+ atomic skills',
   rooms,
   model: {
+    summary: `${site.name} combines language instructions with vision, force, and touch to plan motions for dual arms. A critic scores the candidate trajectories, and Open-RAIL sends the selected actions to the robot.`,
+    caption: site.name + ' System Architecture',
     file: 'media/overall.png',
     width: 2555,
     height: 1378,
@@ -356,6 +368,8 @@ export const tao05: ModelVersion = {
     features: model,
   },
   training: {
+    summary: 'A configuration file assembles the data, model, and training modules. Pretraining draws on open-source datasets and data collected in household settings.',
+    caption: 'Configuration-Driven Training Pipeline',
     file: 'media/pipeline.png',
     width: 1676,
     height: 1093,

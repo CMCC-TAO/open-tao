@@ -3,9 +3,10 @@ import type { Room } from '../data/types';
 
 interface Props {
   rooms: Room[];
+  coverage?: string;
 }
 
-const { rooms } = Astro.props;
+const { rooms, coverage } = Astro.props;
 const parseRate = (rate: string) => Number.parseFloat(rate);
 const mean = (values: string[]) =>
   values.length ? values.reduce((sum, rate) => sum + parseRate(rate), 0) / values.length : undefined;
@@ -18,7 +19,7 @@ const subtaskRates = tasks.flatMap(({ subtasks }) =>
 
 <section id="skill-results" class="reveal skill-results scroll-mt-20" aria-labelledby="skill-results-title">
   <h3 class="technical-subheading" id="skill-results-title">Success Rates</h3>
-  <p class="mt-1 text-sm text-slate-400">10+ household role skills · 50+ household tasks · 15+ atomic skills</p>
+  {coverage && <p class="mt-1 text-sm text-slate-400">{coverage}</p>}
   <dl class="result-summary">
     <div class="card">
       <dt>Mean Role-Level Task Success Rate</dt>

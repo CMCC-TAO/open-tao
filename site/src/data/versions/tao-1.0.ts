@@ -19,6 +19,7 @@ export const tao10: ModelVersion = {
   floorPlan: 'media/household-floor-plan.png',
   rooms: [],
   model: {
+    caption: 'Model Architecture',
     file: 'media/tao-1.0/model-architecture.jpg',
     width: 1,
     height: 1,
@@ -26,6 +27,7 @@ export const tao10: ModelVersion = {
     features: [],
   },
   training: {
+    caption: 'Training Pipeline',
     file: 'media/tao-1.0/training-framework.jpg',
     width: 1,
     height: 1,

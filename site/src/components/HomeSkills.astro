@@ -8,10 +8,12 @@ import SkillResults from './SkillResults.astro';
 
 interface Props {
   rooms: Room[];
+  summary?: string;
+  coverage?: string;
   floorPlan?: string;
 }
 
-const { rooms, floorPlan = 'media/household-floor-plan.png' } = Astro.props;
+const { rooms, summary, coverage, floorPlan = 'media/household-floor-plan.png' } = Astro.props;
 const first = rooms[0].tasks[0];
 const result = first.evaluation;
 const roomsWithRoles = rooms.filter((room) => room.tasks.length);
@@ -42,7 +44,7 @@ const taskView = (task: Task) => ({
 <section id="skills" class="section">
   <div class="container-wide" data-skills>
     <SectionHeading label="Demonstrations" title="Home Skills"
-      description="Choose a room and a role to watch the robot perform a household task." />
+      description={summary} />
 
     <div class="skill-layout">
       <div class="reveal card skill-browser min-w-0 p-4 sm:p-5">
@@ -125,7 +127,7 @@ const taskView = (task: Task) => ({
         </ul>
       )))}
     </section>
-    <SkillResults rooms={rooms} />
+    <SkillResults rooms={rooms} coverage={coverage} />
   </div>
 </section>
 

@@ -60,6 +60,7 @@ export type Paper = {
 };
 
 export type TrainingData = {
+  releaseScale?: { trajectories: string; hours: string };
   distributionTitle: string;
   distribution: { key: string; label: string; trajectories: number; normalizedHours: number }[];
   embodiments: { name: string; layout: 'dual' | 'single' }[];
@@ -70,6 +71,7 @@ export type ApplicationsSection = {
   summary: string;
   media: Media;
   locations: string[];
+  deploymentNote?: (string | { strong: string } | { label: string; href: string })[];
   workflow: { title: string; detail: string }[];
 };
 
@@ -80,6 +82,8 @@ export type Resource = {
 };
 
 export type DiagramData = {
+  summary?: string;
+  caption: string;
   file: string;
   width: number;
   height: number;
@@ -106,6 +110,8 @@ export type ModelVersion = {
   introParts: string[];
   hero: Media;
   floorPlan?: string;
+  homeSkillsSummary?: string;
+  homeSkillsCoverage?: string;
   rooms: Room[];
   model: DiagramData;
   training: DiagramData & { data: TrainingData };

@@ -8,7 +8,7 @@
 
 **[Project homepage](https://cmcc-tao.github.io/open-tao/)**
 
-[Stable TAO-0.5 page](https://cmcc-tao.github.io/open-tao/models/tao-0.5/) · TAO-1.0 (coming soon)
+[TAO-0.5](https://cmcc-tao.github.io/open-tao/models/tao-0.5/) · TAO-1.0 (coming soon)
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -39,12 +39,17 @@ TAO-0.5 covers **10+ household role skills**, **50+ household tasks**, and **15+
 
 The framework registers data loaders, processors, collators, backbones, action heads, and trainers in a shared module library. A configuration file selects and instantiates these components to build the training pipeline automatically.
 
-[![Data and training pipelines](public/media/pipeline.png)](public/media/pipeline.png)
-
-<table width="100%">
+<table align="center">
   <tr>
-    <td width="43%" align="center">Unified Interface</td>
-    <td width="57%" align="center">Configuration-Driven Model Composition</td>
+    <td colspan="2" align="center">
+      <a href="public/media/pipeline.png">
+        <img src="public/media/pipeline.png" width="720" alt="Data and training pipelines">
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">Unified Interface</td>
+    <td width="50%" align="center">Configuration-Driven Model Composition</td>
   </tr>
   <tr>
     <td align="center">Multi-Model Support</td>

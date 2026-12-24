@@ -26,7 +26,7 @@ export const site = {
   expansion: 'Towards Autonomous Operation',
   title: 'An embodied foundation model for role-based household skills',
   description: introParts.join(''),
-  hero: { src: 'media/main-video-en.mp4', poster: 'media/main-video-en.jpg' },
+  hero: { youtubeId: 'Wa0kg6RwcU0' },
 };
 
 export const rooms: [Room & { tasks: [Task & { media: Media }, ...Task[]] }, ...Room[]] = [

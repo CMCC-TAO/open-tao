@@ -108,7 +108,7 @@ export type ModelVersion = {
   expansion: string;
   description: string;
   introParts: string[];
-  hero: Media;
+  hero: Media | { youtubeId: string };
   floorPlan?: string;
   homeSkillsSummary?: string;
   homeSkillsCoverage?: string;
